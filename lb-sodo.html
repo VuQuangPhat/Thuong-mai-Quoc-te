@@ -86,15 +86,15 @@ ul.c2l li{margin:5px 0;padding:6px 9px;background:#ecfdf5;border:1.5px solid #10
 @media print{.mm{overflow:visible}}
 .pdfbtn{position:absolute;right:14px;top:12px;z-index:5;background:#1e3a5f;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .pdfbtn[hidden]{display:none}.pdfmsg{position:absolute;right:14px;top:52px;z-index:5;font-size:13px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:6px 10px}
-@page{size:A4 landscape;margin:10mm 9mm}
+@page{size:A3 landscape;margin:10mm 9mm}
 @media print{body{background:#fff}.pdfbtn,.pdfmsg{display:none!important}.wrap{max-width:none;padding:0}
 h3[id^="c"]{break-before:page}#c1{break-before:auto}
-.fig,.note,.m1top,table,.tdh,.tdi,.tdroot{break-inside:avoid}.tdroot,.tdh,h3{break-after:avoid}.td{break-before:auto}.fig svg{max-height:165mm;width:auto!important;margin:0 auto}.c2d{break-before:auto}.tdcols{break-before:avoid;display:block!important;column-count:2;column-fill:balance;column-gap:12px;margin-top:10px}.tdcols::before,.tdcol::before{display:none!important}.tdcol{margin-bottom:10px}.tdcol>.tdh{break-after:avoid}.tdcol,.tdi,.ql li,ul.c2l li{break-inside:avoid}
+.fig,.note,.m1top,table,.tdh,.tdi,.tdroot{break-inside:avoid}.tdroot,.tdh,h3{break-after:avoid}.td{break-before:auto}.fig svg{max-height:250mm;width:auto!important;margin:0 auto}.c2d{break-before:auto}.tdcols{break-before:avoid;display:block!important;column-count:2;column-fill:balance;column-gap:12px;margin-top:10px}.tdcols::before,.tdcol::before{display:none!important}.tdcol{margin-bottom:10px}.tdcol>.tdh{break-after:avoid}.tdcol,.tdi,.ql li,ul.c2l li{break-inside:avoid}
 .tdh,.tdi,.bl,ul.c2l li,.m1ch,.m1subs span{background:#fff!important}.ans{background:#fff!important}
 .fig{overflow:visible}.fig svg,.fv svg{min-width:0!important;max-width:100%}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><div class="wrap">
-<button class="pdfbtn" id="pdfbtn">Xuất PDF (A4)</button><div class="pdfmsg" id="pdfmsg" hidden></div><h1>Luật Biển – Sơ đồ tổng hợp</h1><div class="cap">Lớp 13F Bằng 2 VLVH · UNCLOS 1982 và Luật Biển Việt Nam 2012</div>
+<button class="pdfbtn" id="pdfbtn">Xuất PDF (A3)</button><div class="pdfmsg" id="pdfmsg" hidden></div><h1>Luật Biển – Sơ đồ tổng hợp</h1><div class="cap">Lớp 13F Bằng 2 VLVH · UNCLOS 1982 và Luật Biển Việt Nam 2012</div>
 
 
 
@@ -483,8 +483,8 @@ b.onclick=function(){
 if(!(window.claude&&window.claude.use)){pr();return}
 b.disabled=true;
 window.claude.use('downloads').then(function(dl){if(!dl){b.disabled=false;pr();return}
-return fetch('luat-bien-so-do-A4.pdf').then(function(r){if(!r.ok)throw 0;return r.blob()})
-.then(function(bl){return dl.save({filename:'Luat-Bien-So-do-tong-hop-A4.pdf',data:bl})})
+return fetch('luat-bien-so-do-A3.pdf').then(function(r){if(!r.ok)throw 0;return r.blob()})
+.then(function(bl){return dl.save({filename:'Luat-Bien-So-do-tong-hop-A3.pdf',data:bl})})
 .then(function(){say('Đã tải PDF.')},function(e){if(!e||e.code!=='declined')say('Chưa tải được PDF, thử lại sau.')})
 .then(function(){b.disabled=false})},function(){b.disabled=false;pr()})};})();
 </script>
