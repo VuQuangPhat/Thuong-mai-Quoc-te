@@ -497,7 +497,7 @@ return fetch('luat-bien-so-do-A3.pdf').then(function(r){if(!r.ok)throw 0;return 
 </script>
 <script>(function(){document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.tdfull>.tdh');if(h)h.parentNode.classList.toggle('shut')});
 var L=document.querySelectorAll('#snav a[data-k]');var ids=['c1','c2','c3','c4','c5'];
-function up(){var cur='';ids.forEach(function(i){var el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<120)cur=i});L.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===cur)})}
+function up(){var cur='';if(innerHeight>=document.documentElement.scrollHeight-60){L.forEach(function(a){a.classList.remove('on')});return}ids.forEach(function(i){var el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<120)cur=i});L.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===cur)})}
 window.addEventListener('scroll',up,{passive:true});up()})();</script>
 <script>(function(){function s(){try{parent.postMessage({lbsd:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}}
 addEventListener("load",s);addEventListener("resize",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setTimeout(s,500)})();</script>
