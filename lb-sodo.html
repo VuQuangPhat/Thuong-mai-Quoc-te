@@ -86,8 +86,8 @@ ul.c2l li{margin:5px 0;padding:6px 9px;background:#ecfdf5;border:1.5px solid #10
 @media print{.mm{overflow:visible}}
 .pdfbtn{margin-left:auto;flex:none;white-space:nowrap;font-size:13px;padding:6px 11px;background:#1e3a5f;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .pdfbtn[hidden]{display:none}.pdfmsg{position:absolute;right:14px;top:52px;z-index:5;font-size:13px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:6px 10px}
-.snav{position:sticky;top:0;z-index:20;display:flex;gap:3px;align-items:center;flex-wrap:nowrap;overflow-x:auto;background:rgba(255,255,255,.96);backdrop-filter:blur(4px);border-bottom:1px solid #e5e7eb;padding:6px 8px;margin:0 0 6px;font-size:13px}
-.snav .snt{color:#1e3a5f;font-size:15px;margin-right:6px;white-space:nowrap}.snav a{color:#1e3a5f;text-decoration:none;padding:4px 8px;border-radius:8px;background:#f1f5f9;font-weight:600;white-space:nowrap}.snav a:hover{background:#e2e8f0}.snav a.on{background:#1e3a5f;color:#fff}
+.snav{scrollbar-width:none;position:sticky;top:0;z-index:20;display:flex;gap:3px;align-items:center;flex-wrap:nowrap;overflow-x:auto;background:rgba(255,255,255,.96);backdrop-filter:blur(4px);border-bottom:1px solid #e5e7eb;padding:6px 8px;margin:0 0 6px;font-size:13px}
+.snav::-webkit-scrollbar{display:none}.snav .snt{color:#1e3a5f;font-size:15px;margin-right:6px;white-space:nowrap}.snav a{color:#1e3a5f;text-decoration:none;padding:4px 8px;border-radius:8px;background:#f1f5f9;font-weight:600;white-space:nowrap}.snav a:hover{background:#e2e8f0}.snav a.on{background:#1e3a5f;color:#fff}
 h3[id],h2[id],.az{scroll-margin-top:62px}
 .tdfull>.tdh{cursor:pointer;position:relative;padding-right:30px}.tdfull>.tdh::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#10b981}.tdfull.shut>.tdh::after{content:"▸"}.tdfull.shut>*:not(.tdh){display:none}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.pair>div{min-width:0}.pair .fig{overflow-x:auto}@media(max-width:900px){.pair{grid-template-columns:1fr}}
@@ -101,7 +101,7 @@ h3[id^="c"]{break-before:page}#c1{break-before:auto}
 .fig{overflow:visible}.fig svg,.fv svg{min-width:0!important;max-width:100%}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><div class="wrap">
-<nav class="snav" id="snav"><b class="snt">Luật Biển</b><a href="#sd">Sơ đồ</a><a href="#c1" data-k="c1">1 Khái quát</a><a href="#c2" data-k="c2">2 Chủ quyền</a><a href="#c3" data-k="c3">3 Quyền chủ quyền</a><a href="#c4" data-k="c4">4 Khu vực chung</a><a href="#c5" data-k="c5">5 Phân định</a><a href="#dh">Câu hỏi</a><button class="pdfbtn" id="pdfbtn">Xuất PDF (A3)</button></nav><div class="pdfmsg" id="pdfmsg" hidden></div><div class="cap">Lớp 13F Bằng 2 VLVH</div>
+<nav class="snav" id="snav"><a href="#sd">Sơ đồ</a><a href="#c1" data-k="c1">1 Khái quát</a><a href="#c2" data-k="c2">2 Chủ quyền</a><a href="#c3" data-k="c3">3 Quyền chủ quyền</a><a href="#c4" data-k="c4">4 Khu vực chung</a><a href="#c5" data-k="c5">5 Phân định</a><a href="#dh">Câu hỏi</a><button class="pdfbtn" id="pdfbtn">PDF (A3)</button></nav><div class="pdfmsg" id="pdfmsg" hidden></div><div class="cap">Lớp 13F Bằng 2 VLVH</div>
 
 
 
@@ -499,4 +499,6 @@ return fetch('luat-bien-so-do-A3.pdf').then(function(r){if(!r.ok)throw 0;return 
 var L=document.querySelectorAll('#snav a[data-k]');var ids=['c1','c2','c3','c4','c5'];
 function up(){var cur='';ids.forEach(function(i){var el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<120)cur=i});L.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===cur)})}
 window.addEventListener('scroll',up,{passive:true});up()})();</script>
+<script>(function(){function s(){try{parent.postMessage({lbsd:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}}
+addEventListener("load",s);addEventListener("resize",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setTimeout(s,500)})();</script>
 </body></html>
