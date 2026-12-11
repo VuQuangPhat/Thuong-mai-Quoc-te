@@ -213,6 +213,8 @@ footer{max-width:860px;margin:30px auto 0;padding:0 20px;color:var(--ink3);font-
 @media print{.lbtoc{display:none}}
 
 /* Luật Biển · giáo trình 5 chương */
+#lbDT .prbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}#lbDT .prbtn{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:8px;cursor:pointer}#lbDT .prbtn:hover{background:var(--ac);color:#fff}
+@media print{#lbDT .prbar{display:none!important}.prh{display:none!important}body.prx main{margin:0!important;max-width:none}body.prx .wrap{max-width:none!important}body.pr-na #lbDT details{display:none}#lbDT .card{break-inside:auto!important}#lbDT h3.lbh{break-after:avoid}#lbDT .dtq{break-after:avoid}}
 #lbDT .dtq{margin:0 0 6px;font-size:16px;overflow-wrap:anywhere}
 #lbDT .dtq .dtn{color:var(--ac);font-weight:700;margin-right:6px}
 #lbDT details{margin-top:8px}
@@ -2647,19 +2649,30 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")z.classList.
 (function(){var D=window.LB_DT,root=document.getElementById("lbDT");if(!D||!root)return;
 var h='';
 D.forEach(function(d,i){
-  h+='<section class="lbs pub" id="lbdt'+(i+1)+'"><div class="sec-h"><div class="k">Đề thi · '+(i+1)+'/'+D.length+'</div><h2>'+E(d.t)+'</h2></div><p class="gsub">'+E(d.s)+'</p>';
+  h+='<section class="lbs pub" id="lbdt'+(i+1)+'"><div class="sec-h"><div class="k">Đề thi · '+(i+1)+'/'+D.length+'</div><h2>'+E(d.t)+'</h2></div><p class="gsub">'+E(d.s)+'</p><div class="prbar"><button type="button" class="prbtn" data-pr="lbdt'+(i+1)+'" data-a="1">In cả phần (kèm đáp án)</button><button type="button" class="prbtn" data-pr="lbdt'+(i+1)+'" data-a="0">In cả phần (chỉ đề)</button></div>';
   if(i===0)h+='<div class="card warn"><h3>Đọc trước khi dùng</h3><p>Đáp án là bản sinh viên tự tổng hợp, không phải đáp án chính thức của giảng viên. Số điều khoản có chỗ viết tắt hoặc có thể nhầm (ví dụ “Điều 11” khi ý là Điều 111). <span class="lb x">chưa xác minh</span> Hãy đối chiếu UNCLOS 1982 và Luật Biển Việt Nam 2012 trước khi chép vào bài thi.</p></div>';
-  d.g.forEach(function(g){
-    h+='<h3 class="lbh">'+E(g.h)+'</h3>';
+  d.g.forEach(function(g,gi){
+    var gid='lbg'+(i+1)+'_'+gi;
+    h+='<div class="dtgrp" id="'+gid+'"><h3 class="lbh">'+E(g.h)+'</h3><div class="prbar"><button type="button" class="prbtn" data-pr="'+gid+'" data-a="1">In nhóm này (kèm đáp án)</button><button type="button" class="prbtn" data-pr="'+gid+'" data-a="0">In nhóm này (chỉ đề)</button></div>';
     g.items.forEach(function(it,k){
       var a=it.a||[],v='',first=a[0]||'';
       var m=/^(nhận định\s+)?(đúng|sai)\b/i.exec(first);
       if(m)v='<span class="dtv '+(m[2].toLowerCase()==="đúng"?'d':'s')+'">'+(m[2].toLowerCase()==="đúng"?'Đúng':'Sai')+'</span>';
       var qs=it.qs||[it.q];
       h+='<div class="card lbx"><div class="dtq"><span class="dtn">'+(it.n!==undefined?(it.n||'•'):(k+1))+'.</span>'+E(qs[0])+'</div>'+(qs.length>1?qs.slice(1).map(function(x){return '<p>'+E(x)+'</p>'}).join(""):'')+
-        (a.length?'<details><summary>Xem đáp án</summary><div class="dta">'+v+a.map(function(x){return '<p>'+E(x)+'</p>'}).join("")+'</div></details>':'')+'</div>'})});
+        (a.length?'<details><summary>Xem đáp án</summary><div class="dta">'+v+a.map(function(x){return '<p>'+E(x)+'</p>'}).join("")+'</div></details>':'')+'</div>'});h+='</div>'});
   h+='</section>'});
-root.innerHTML=h})();
+root.innerHTML=h;
+var cur=null;
+function clean(){if(cur){cur();cur=null}}
+root.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".prbtn");if(!b)return;clean();
+  var t=document.getElementById(b.getAttribute("data-pr")),wa=b.getAttribute("data-a")==="1";if(!t)return;
+  var ds=[].slice.call(t.querySelectorAll("details")),st=ds.map(function(d){return d.open}),marks=[],n=t;
+  ds.forEach(function(d){d.open=wa});
+  while(n&&n!==document.body){var par=n.parentNode;[].slice.call(par.children).forEach(function(c){if(c!==n&&c.tagName!=="SCRIPT"&&c.tagName!=="STYLE"){c.classList.add("prh");marks.push(c)}});n=par}
+  document.body.classList.add("prx");if(!wa)document.body.classList.add("pr-na");
+  cur=function(){marks.forEach(function(c){c.classList.remove("prh")});document.body.classList.remove("prx","pr-na");ds.forEach(function(d,i){d.open=st[i]});removeEventListener("afterprint",clean)};
+  addEventListener("afterprint",clean);window.print()})})();
 (function(){var D=window.QT_DATA;if(!D)return;
 var CFG={
 cp:{root:"cpRoot",toc:"cp-toc",h:"Công pháp quốc tế",sub:"Ghi chép bài giảng thầy Lê Minh Nhựt (chương 1 đến 4) và tổng hợp của nhóm 2 (chương 2 đến 6), xếp theo chương. Chương 5 và 6 chỉ có trong bản tổng hợp nhóm 2.",chips:["Ghi chép bài giảng","Tổng hợp CPQT nhóm 2"],
