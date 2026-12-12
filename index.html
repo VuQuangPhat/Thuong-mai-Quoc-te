@@ -2597,7 +2597,7 @@ var LR=L("r","quy định rõ"),LQ=L("q","quan điểm"),LX=L("x","chưa xác mi
   apply();})();
 </script>
 
-<script src="lb-dethi.js?v=20261211c"></script>
+<script src="lb-dethi.js?v=20261212b"></script>
 <script src="lb-qt.js?v=20261113b"></script>
 <script>
 /* ===== Tab Luật Biển: dữ liệu từ Google Sheet giáo trình TMQT (LB_NOI_DUNG, LB_DIEU_LUAT, LB_BAI_TAP), 13/11/2026 ===== */
@@ -2653,6 +2653,7 @@ D.forEach(function(d,i){
   if(i===0)h+='<div class="card warn"><h3>Đọc trước khi dùng</h3><p>Đáp án là bản sinh viên tự tổng hợp, không phải đáp án chính thức của giảng viên. Số điều khoản có chỗ viết tắt hoặc có thể nhầm (ví dụ “Điều 11” khi ý là Điều 111). <span class="lb x">chưa xác minh</span> Hãy đối chiếu UNCLOS 1982 và Luật Biển Việt Nam 2012 trước khi chép vào bài thi.</p></div>';
   d.g.forEach(function(g,gi){
     var gid='lbg'+(i+1)+'_'+gi;
+    if(g.link){h+='<div class="dtgrp" id="'+gid+'"><h3 class="lbh">'+E(g.h)+'</h3><div class="card lbx"><div class="dtq"><a href="'+g.link.u+'" target="_blank" rel="noopener">'+E(g.link.t)+'</a></div><p>'+E(g.link.d)+'</p></div></div>';return}
     h+='<div class="dtgrp" id="'+gid+'"><h3 class="lbh">'+E(g.h)+'</h3><div class="prbar"><button type="button" class="prbtn" data-pr="'+gid+'" data-a="1">In nhóm này (kèm đáp án)</button><button type="button" class="prbtn" data-pr="'+gid+'" data-a="0">In nhóm này (chỉ đề)</button></div>';
     g.items.forEach(function(it,k){
       var a=it.a||[],v='',first=a[0]||'';
