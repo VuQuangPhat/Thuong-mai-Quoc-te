@@ -23,7 +23,7 @@
 ## Chưa làm
 - Tab CSPL (căn cứ trỏ mã Aqua), SUY_LUAN như khuôn HT-006.
 - lb-sodo.html (trang sơ đồ Luật Biển trong khung) vẫn là HTML riêng, chưa vào Sheet.
-- Tệp "index.html 1" là bản cũ còn trong repo, trang không dùng.
+- Tệp lạc "index.html 1" (bản cũ, trang không dùng) đã xóa 25/12/2026 theo anh Phát duyệt.
 - Phần giáo trình Luật Biển (lb-giaotrinh.js, nguon LB_GT) có trong Sheet nhưng trang chưa hiện (index.html không nạp tệp này, không có khung #lbGT).
 
 ## Chuẩn web
