@@ -4,6 +4,7 @@
 - Nội dung ở Google Sheet "Bộ não - Thương mại quốc tế" (ID lấy ở DANH_MUC_NAO, dòng HT-002, cột noi_ghi; không chép link sang nơi khác ngoài hằng SHEET trong đoạn nạp dữ liệu cuối index.html).
 - Tab MUC (khối dữ liệu), NOI_DUNG (từng dòng), HUONG_DAN (cách ghi). Sửa nội dung ở Sheet, không sửa cứng trong HTML.
 - Lập 25/12/2026 (LT-09): chuyển nguyên văn từ mã trang; kiểm khứ hồi (Sheet → dựng lại) khớp từng khối và chữ hiển thị khớp trang cũ.
+- Sheet mở "ai có link, người xem" từ 25/12/2026 (anh Phát đồng ý) để trang đọc được; trang thật hiện "Dữ liệu: đọc trực tiếp từ Google Sheet", ?kiem=1 0 chỗ gãy. Không mở quyền sửa bằng link.
 
 ## Trang đọc Sheet thế nào
 - Nạp bộ đọc chung: `<script src="/Ky-nang-lap-luan-phap-ly/bo-doc/bo-doc.js">` trong head (bản duy nhất ở repo Ky-nang-lap-luan-phap-ly).
