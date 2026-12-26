@@ -2089,7 +2089,7 @@ details.srcn summary{cursor:pointer;font-weight:600}details.srcn p{margin:8px 0 
 <section class="hero base" id="lb0">
   <h1>Luật Biển</h1>
   
-  <div id="lbsd" style="margin-top:22px"><iframe id="lbSodoFrame" src="lb-sodo.html?v=20261210h" title="Luật Biển – Sơ đồ tổng hợp 5 chương" style="width:100%;height:900px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc" loading="lazy"></iframe></div>
+  <div id="lbsd" style="margin-top:22px"><iframe id="lbSodoFrame" src="lb-sodo.html?v=20261226" title="Luật Biển – Sơ đồ tổng hợp 5 chương" style="width:100%;height:900px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc" loading="lazy"></iframe></div>
   
   <p class="legend" style="margin-top:14px">Nhãn: <span class="lb r">quy định rõ</span> điều luật nêu đúng nội dung · <span class="lb q">quan điểm</span> đáp án mẫu hoặc quan điểm giảng viên · <span class="lb x">chưa xác minh</span>.</p>
 </section>
@@ -2782,9 +2782,41 @@ function TMQT_DUNG(D){
   var SHEET='1AKI1jZTnbafreKOnM43lV82GJctLsGacq3KlQd0dgqY',xong=false,DL=null,loi='';
   function ghiNguon(){var f=document.querySelector('footer');if(!f)return;var p=document.createElement('p');p.id='tmqt-nguon';
     p.textContent='Dữ liệu: '+(DL?'đọc trực tiếp từ Google Sheet':'bản lưu trong trang'+(loi?' ('+loi+')':''));f.appendChild(p)}
+  /* Tab CSPL, SUY_LUAN: gắn khối "Căn cứ và suy luận" vào mục có mã nhom (cột dung_o, nhom); mã không có trên trang thì gom về cuối tab môn. */
+  function ganCanCu(D){
+    if(!D||!((D.cs||[]).length||(D.sl||[]).length))return;
+    function E(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function tach(x){return String(x||'').split(';').map(function(y){return y.trim()}).filter(Boolean)}
+    if(!document.getElementById('cssl-css')){var st=document.createElement('style');st.id='cssl-css';
+      st.textContent='.cssl{margin:16px 0 4px;border:1px solid var(--line,#d7dde5);border-radius:10px;padding:8px 12px;background:var(--card,#fff);font-size:.92rem;max-width:100%;overflow-wrap:anywhere}.cssl>summary{cursor:pointer;font-weight:600}.cssl .r{margin:10px 0;padding-top:8px;border-top:1px dashed var(--line,#d7dde5)}.cssl .r:first-of-type{border-top:0}.cssl .k{color:var(--mute,#64748b);font-size:.85rem}.cssl .nh{display:inline-block;font-size:.75rem;padding:0 7px;border-radius:999px;border:1px solid currentColor;margin-left:4px}.cssl .nh.qd{color:#15803d}.cssl .nh.cx{color:#b45309}';
+      document.head.appendChild(st)}
+    var CS={};(D.cs||[]).forEach(function(r){CS[r.id]=r});
+    function nhan(r){return '<span class="nh '+(r.nhan==='quy định rõ'?'qd':'cx')+'">'+E(r.nhan)+'</span>'}
+    function csDong(r,coId){return '<div class="r"'+(coId?' id="'+E(r.id)+'"':'')+'><b>'+E(r.dieu_khoan)+'</b> '+E(r.van_ban)+nhan(r)+'<br>'+E(r.noi_dung_tom_tat)+'<br><span class="k">'+E(r.tinh_trang_hieu_luc)+(r.ngay_tra?' · tra '+E(r.ngay_tra):'')+(r.ma_aqua?' · mã Aqua: '+E(r.ma_aqua):'')+'</span></div>'}
+    function slDong(r,coId){return '<div class="r"'+(coId?' id="'+E(r.id)+'"':'')+'><b>Bước '+E(r.buoc_tdpl)+'</b><br><span class="k">Dấu hiệu:</span> '+E(r.dau_hieu)+'<br><span class="k">Câu hỏi mấu chốt:</span> '+E(r.cau_hoi_mau_chot)+'<br><span class="k">Phản bác, lỗi hay gặp:</span> '+E(r.phan_bac_loi)+'<br><span class="k">Căn cứ:</span> '+tach(r.cspl).map(function(c){var x=CS[c];return x?E(x.dieu_khoan+' '+x.so_hieu)+nhan(x):E(c)}).join('; ')+(r.ghi_chu?'<br><span class="k">'+E(r.ghi_chu)+'</span>':'')+'</div>'}
+    var nhom={},thu=[];function lay(g){if(!nhom[g]){nhom[g]={sl:[],cs:[]};thu.push(g)}return nhom[g]}
+    (D.sl||[]).forEach(function(r){if(r.nhom)lay(r.nhom).sl.push(r)});
+    (D.cs||[]).forEach(function(r){tach(r.dung_o).forEach(function(g){lay(g).cs.push(r)})});
+    var daId={},gom={};
+    function khoi(sl,cs){var h='';sl.forEach(function(r){h+=slDong(r,!daId[r.id]);daId[r.id]=1});
+      var dungSl={};sl.forEach(function(r){tach(r.cspl).forEach(function(c){dungSl[c]=1})});
+      var them=cs.filter(function(r){return !dungSl[r.id]});
+      if(them.length){h+='<div class="k" style="margin-top:8px">Căn cứ khác dùng ở mục này</div>';them.forEach(function(r){h+=csDong(r,!daId[r.id]);daId[r.id]=1})}
+      return h}
+    thu.forEach(function(g){var x=nhom[g],el=document.getElementById(g);
+      if(el&&/^(SECTION|DIV|ARTICLE)$/.test(el.nodeName)){var d=document.createElement('details');d.className='cssl';
+        d.innerHTML='<summary>Căn cứ pháp lý và suy luận ('+(x.sl.length+x.cs.length)+')</summary>'+khoi(x.sl,x.cs);el.appendChild(d);return}
+      var m=/^(lb|cp|tp)-/.exec(g),k=m?m[1]+'-main':'tm-main';var o=gom[k]=gom[k]||{sl:[],cs:[]};
+      x.sl.forEach(function(r){if(o.sl.indexOf(r)<0)o.sl.push(r)});x.cs.forEach(function(r){if(o.cs.indexOf(r)<0)o.cs.push(r)})});
+    Object.keys(gom).forEach(function(k){var mn=document.getElementById(k);if(!mn)return;var o=gom[k];
+      o.cs=o.cs.filter(function(r){return !daId[r.id]});if(!o.sl.length&&!o.cs.length)return;
+      var w=mn.querySelector('.wrap')||mn,d=document.createElement('details');d.className='cssl';
+      d.innerHTML='<summary>Căn cứ pháp lý và suy luận của môn ('+(o.sl.length+o.cs.length)+')</summary>'+khoi(o.sl,o.cs);w.appendChild(d)});
+  }
   function chay(){if(xong)return;xong=true;
     [].slice.call(document.querySelectorAll('script[type="text/plain"][data-tmqt]')).forEach(function(o){var n=document.createElement('script');n.text=o.textContent;o.parentNode.replaceChild(n,o)});
     ghiNguon();
+    try{ganCanCu(DL)}catch(e){}
     if(window.BoDoc&&BoDoc.canKiem())BoDoc.kiem(DL||{muc:[],nd:[]},{cum:'QT',root:document.body});}
   function apDung(D){var X=TMQT_DUNG(D);
     if(!X.html.length||!X.TRAPS||!X.LB_DT||!X.QT_DATA)throw Error('Sheet thiếu khối dữ liệu');
@@ -2794,7 +2826,7 @@ function TMQT_DUNG(D){
     window.__TMQT=X;window.LB_DT=X.LB_DT;window.QT_DATA=X.QT_DATA;window.LB_GT=X.LB_GT;DL=D}
   if(!window.BoDoc){loi='chưa tải được bộ đọc';chay();return}
   var hen=setTimeout(function(){loi='quá thời gian';chay()},8000);
-  BoDoc.docSheet({sheetId:SHEET,tabs:{muc:'MUC',nd:'NOI_DUNG'}}).then(function(D){clearTimeout(hen);if(xong)return;
+  BoDoc.docSheet({sheetId:SHEET,tabs:{muc:'MUC',nd:'NOI_DUNG',cs:'CSPL',sl:'SUY_LUAN'}}).then(function(D){clearTimeout(hen);if(xong)return;
     try{apDung(D)}catch(e){loi=String(e.message||e);DL=null}chay()},function(e){clearTimeout(hen);loi=String(e&&e.message||e);chay()});
 })();
 </script>

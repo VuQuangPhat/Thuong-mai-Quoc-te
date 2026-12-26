@@ -101,7 +101,7 @@ h3[id^="c"]{break-before:page}#c1{break-before:auto}
 .tdh,.tdi,.bl,ul.c2l li,.m1ch,.m1subs span{background:#fff!important}.ans{background:#fff!important}
 .fig{overflow:visible}.fig svg,.fv svg{min-width:0!important;max-width:100%}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style></head><body><div class="wrap">
+</style><script src="/Ky-nang-lap-luan-phap-ly/bo-doc/bo-doc.js?v=20261225"></script></head><body><div class="wrap" id="sodo-goc">
 <nav class="snav" id="snav"><a href="#sd">Sơ đồ</a><a href="#c1" data-k="c1">1 Khái quát</a><a href="#c2" data-k="c2">2 Chủ quyền</a><a href="#c3" data-k="c3">3 Quyền chủ quyền</a><a href="#c4" data-k="c4">4 Khu vực chung</a><a href="#c5" data-k="c5">5 Phân định</a><a href="#dh">Câu hỏi</a><button class="pdfbtn" id="pdfbtn">PDF (A3)</button></nav><div class="pdfmsg" id="pdfmsg" hidden></div><div class="cap">Lớp 13F Bằng 2 VLVH</div>
 
 
@@ -483,7 +483,7 @@ h3[id^="c"]{break-before:page}#c1{break-before:auto}
 
 </div>
 <script>function ex(o){document.querySelectorAll('.tree details').forEach(d=>d.open=!!o);if(!o)document.querySelectorAll('.tree>ul>li>details').forEach(d=>d.open=true)}</script>
-<script>
+<script type="text/plain" data-sodo>
 (function(){var b=document.getElementById('pdfbtn'),m=document.getElementById('pdfmsg');
 function say(x){m.textContent=x;m.hidden=false;setTimeout(function(){m.hidden=true},4000)}
 function pr(){try{window.print()}catch(e){say('Không in được ở đây, hãy mở trang trong tab riêng rồi nhấn Ctrl+P.')}}
@@ -496,10 +496,33 @@ return fetch('luat-bien-so-do-A3.pdf').then(function(r){if(!r.ok)throw 0;return 
 .then(function(){say('Đã tải PDF.')},function(e){if(!e||e.code!=='declined')say('Chưa tải được PDF, thử lại sau.')})
 .then(function(){b.disabled=false})},function(){b.disabled=false;pr()})};})();
 </script>
-<script>(function(){document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.tdfull>.tdh');if(h)h.parentNode.classList.toggle('shut')});
+<script type="text/plain" data-sodo>(function(){document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.tdfull>.tdh');if(h)h.parentNode.classList.toggle('shut')});
 var L=document.querySelectorAll('#snav a[data-k]');var ids=['c1','c2','c3','c4','c5'];
 function up(){var cur='';if(innerHeight>=document.documentElement.scrollHeight-60){L.forEach(function(a){a.classList.remove('on')});return}ids.forEach(function(i){var el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<120)cur=i});L.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===cur)})}
 window.addEventListener('scroll',up,{passive:true});up()})();</script>
 <script>(function(){function s(){try{parent.postMessage({lbsd:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}}
 addEventListener("load",s);addEventListener("resize",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setTimeout(s,500)})();</script>
+<script>
+/* Bộ não: Sheet "Bộ não - Thương mại quốc tế" (HT-002), tab NOI_DUNG, các dòng muc = lb-sodo (loai html), nối theo thu_tu.
+   Phần trong <div id="sodo-goc"> ở trên là bản lưu, chỉ dùng khi không đọc được Sheet. Sửa nội dung ở Sheet, không sửa ở đây. */
+(function(){
+  var SHEET='1AKI1jZTnbafreKOnM43lV82GJctLsGacq3KlQd0dgqY',xong=false,live=false,loi='';
+  var goc=document.getElementById('sodo-goc');
+  function chay(){if(xong)return;xong=true;
+    [].slice.call(document.querySelectorAll('script[type="text/plain"][data-sodo]')).forEach(function(o){var n=document.createElement('script');n.text=o.textContent;o.parentNode.replaceChild(n,o)});
+    var p=document.createElement('p');p.id='sodo-nguon';p.style.cssText='font-size:12px;color:#64748b;margin:18px 0 4px';
+    p.textContent='Dữ liệu: '+(live?'đọc trực tiếp từ Google Sheet':'bản lưu trong trang'+(loi?' ('+loi+')':''));goc.appendChild(p)}
+  if(!window.BoDoc){loi='chưa tải được bộ đọc';chay();return}
+  var hen=setTimeout(function(){loi='quá thời gian';chay()},8000);
+  var u='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&headers=1&sheet=NOI_DUNG&tq='+encodeURIComponent("select * where B = 'lb-sodo'");
+  fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(function(t){
+    if(/^\s*</.test(t))throw Error('Sheet không mở quyền xem bằng link');
+    var rows=BoDoc.objs(BoDoc.csv(t)).filter(function(r){return r.muc==='lb-sodo'&&r.loai==='html'&&r.noi_dung});
+    if(!rows.length)throw Error('Sheet chưa có khối lb-sodo');
+    rows.sort(function(a,b){return (parseFloat(a.thu_tu)||0)-(parseFloat(b.thu_tu)||0)});
+    clearTimeout(hen);if(xong)return;
+    goc.innerHTML=rows.map(function(r){return r.noi_dung}).join('\n');live=true;chay();
+  }).catch(function(e){clearTimeout(hen);loi=String(e&&e.message||e);chay()});
+})();
+</script>
 </body></html>
