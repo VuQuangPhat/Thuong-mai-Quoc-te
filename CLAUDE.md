@@ -31,7 +31,7 @@
 
 ## Chưa làm
 - Tệp lạc "index.html 1" (bản cũ, trang không dùng) đã xóa 25/12/2026 theo anh Phát duyệt.
-- Phần giáo trình Luật Biển (lb-giaotrinh.js, nguon LB_GT) có trong Sheet nhưng trang chưa hiện. Commit 6ac6fec (15/11/2026) đã chủ ý bỏ phần này ("không cần thiết"); chỉ hiện lại khi anh Phát quyết.
+- Phần giáo trình Luật Biển (lb-giaotrinh.js, nguon LB_GT) có trong Sheet nhưng trang chưa hiện. Commit 6ac6fec (15/11/2026) đã chủ ý bỏ phần này ("không cần thiết"); 26/12/2026 anh Phát chọn giữ như cũ: giáo trình chỉ nằm trong Sheet, không đưa lên trang.
 - CSPL: 21/36 căn cứ còn "chưa xác minh" (26/12/2026); 11 văn bản chờ duyệt ở Aqua (Chờ duyệt dòng 198–208).
 
 ## Chuẩn web
